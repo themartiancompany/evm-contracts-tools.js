@@ -73,6 +73,9 @@
     "dogeos",
     "ethereum",
     "evmfs",
+    "contracts",
+    "ethereum-contracts",
+    "evm-contracts",
     "libevm",
     "evm-toolchain"
   ],
