@@ -163,6 +163,11 @@ const
 const
   _require =
     _libcrash_module._require;
+/* global
+     _verbose_check */
+const
+  _verbose_check =
+    _libcrash_module._verbose_check;
 const
   _libevm_contract_deployment_module =
     await import(
@@ -478,7 +483,8 @@ async function
     _user_defined,
     _configuration_format,
     _deployments_dir,
-    _output_type) {
+    _output_type,
+    _verbose) {
   let
     _address,
     _args,
@@ -492,6 +498,9 @@ async function
     _target_network_id,
     _user_deployments_dir,
     _system_deployments_dir;
+  _verbose =
+    _verbose_check(
+      _verbose);
   _configuration_format =
     _configuration_format_check(
       _configuration_format);
@@ -533,11 +542,14 @@ async function
   if ( _deployments_dir_type === "undefined" ||
        _deployments_dir === "" ) {
     try {
-      _msg =
-        "Deployments directory undefined, " +
-        "auto-detecting.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Deployments directory undefined, " +
+          "auto-detecting for " +
+          `'${_target_app}'.`;
+        _msg_info(
+          _msg);
+      }
       _deployments_dir =
         await _evm_contract_deployments_dir(
           _target_app,

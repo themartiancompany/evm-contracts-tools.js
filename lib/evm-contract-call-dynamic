@@ -940,6 +940,10 @@ function
   let
     _price_gas_max_get,
     _msg;
+  // TODO:
+  // It should be a percentage
+  // of the balance evaluated onto
+  // a set of sample transactions.
   const
     _default =
       10000000000000;
@@ -1017,6 +1021,21 @@ function
     _msg_error(
       _msg,
       0);
+    throw _msg;
+  }
+  const
+    _floor =
+      Math.floor(
+        _price_gas_max);
+  if ( _price_gas_max !== _floor ) {
+    _msg =
+      "Maximum gas price variable was " +
+      `${_price_gas_max}, but it should be ` +
+      "an integer. Rounding but check your code.";
+    _msg_warning(
+      _msg);
+    _price_gas_max =
+      _floor;
   }
   return _price_gas_max;
 }
@@ -1552,6 +1571,23 @@ async function
     _receipt,
     _tx;
   try {
+    _price_gas_max =
+      _price_gas_max_check(
+        _price_gas_max);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_price_gas_max_check' " +
+      `with argument '${_price_gas_max}'.`;
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  try {
     _eip_1559 =
       _eip_1559_check(
         _eip_1559);
@@ -1956,6 +1992,69 @@ function
     _msg);
 }
 
+function
+  _output_file_check(
+    _output_file) {
+  let
+    _msg,
+    _output_file_get;
+  const
+    _default =
+      "";
+  _output_file_get =
+    false;
+  const
+    _output_file_type =
+      typeof(
+        _output_file);
+  if ( _output_file_type === "undefined" ) {
+    _output_file_get =
+      true;
+  }
+  else if ( _output_file_type === "string" ) {
+    if ( _output_file.length < 1 ) {
+      _output_file_get =
+        true;
+    }
+  }
+  else if ( _output_file_type === "object" ) {
+    if ( _output_file.length === null ) {
+      _output_file_get =
+        true;
+    }
+    else {
+      const
+        _output_type_keys =
+          Object.keys(
+            _output_type);
+      if ( _output_type_keys.length < 1 ) {
+        _msg =
+          "Output file variable is an empty object, " +
+          "setting default value (empty string).";
+        _msg_info(
+          _msg);
+        _output_file_get =
+          true;
+      }
+    }
+  }
+  else {
+    _msg = 
+      "Output file variable has type " +
+      `'${_output_file_type}', but it should be` +
+      "a path string.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _output_file_get ) {
+    _output_file =
+      _default;
+  }
+  return _output_file;
+}
+
 async function
   _contract_run(
     _retries_max,
@@ -1976,7 +2075,8 @@ async function
     _output_file,
     _verbose,
     _contract,
-    _method) {
+    _method,
+    _price_gas_max) {
   let
     _attempt,
     _hash_type,
@@ -1987,6 +2087,22 @@ async function
     _tx_cost,
     _wallet_path_list,
     _wallet_path;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
   const
     _global =
       _global_get();
@@ -1994,8 +2110,30 @@ async function
     _quiet =
       _global[
         "quiet"];
-  if ( typeof(
-         _price_gas) === "undefined" ||
+  try {
+    _output_file =
+      _output_file_check(
+        _output_file);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_output_file_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _output_file);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _price_gas_type =
+      typeof(
+        _price_gas);
+  if ( _price_gas_type === "undefined" ||
        _price_gas == "" ) {
     _msg =
       "Setting no gas price.";
@@ -2038,22 +2176,6 @@ async function
         _wallet_path_list);
       _msg_info_wallet_selected(
         _wallet_path);
-  }
-  try {
-    _verbose =
-      _verbose_check(
-        _verbose);
-  }
-  catch(
-    _error) {
-    _msg =
-      "Error running '_verbose_check'.";
-    _msg_error(
-      _msg,
-      0);
-    _echo2(
-      _error);
-    throw _error;
   }
   const
     _contract_check_args = [
@@ -2124,7 +2246,10 @@ async function
       _verbose,
       _retries_max,
       _contract,
-      _method
+      _method,
+      // _price_gas_max,
+      // _eip_1559,
+      // _output_file,
     ];
   _attempt =
     1;
