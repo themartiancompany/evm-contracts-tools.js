@@ -183,6 +183,11 @@ const
   _set =
     _libcrash_module._set;
 /* global
+     _verbose_check */
+const
+  _verbose_check =
+    _libcrash_module._verbose_check;
+/* global
      _evm_contract_deployments_dir */
 /* global
      _evm_contract_deployment_networks */
@@ -344,7 +349,8 @@ async function
     _configuration_format,
     _deployments_dir,
     _user_defined,
-    _local) {
+    _local,
+    _verbose) {
   let
     _abi_get,
     _abi_target,
@@ -353,9 +359,44 @@ async function
     _msg;
   _abi_get =
     false;
-  _local =
-    _local_check(
-      _local);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _local_check_args = [
+      _local,
+      _verbose
+    ];
+  try {
+    _local =
+      _local_check.apply(
+        null,
+        _local_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_local_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
   const
     _abi_type =
       typeof(
@@ -667,7 +708,8 @@ async function
     _configuration_format,
     _deployments_dir,
     _user_defined,
-    _local) {
+    _local,
+    _verbose) {
   let
     _bytecode_get,
     _bytecode_target,
@@ -676,9 +718,44 @@ async function
     _msg;
   _bytecode_get =
     false;
-  _local =
-    _local_check(
-      _local);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _local_check_args = [
+      _local,
+      _verbose
+    ];
+  try {
+    _local =
+      _local_check.apply(
+        null,
+        _local_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_local_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
   const
     _bytecode_type =
       typeof(
@@ -1854,19 +1931,38 @@ async function
 
 function
   _local_check(
-    _local) {
+    _local,
+    _verbose) {
   let
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
   const
     _local_type =
       typeof(
         _local);
   if ( _local_type === "undefined" ) {
-    _msg =
-      "Local not specified, setting default " +
-      "value 'true'.";
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Local variable undefined, setting default " +
+        "value 'true'.";
+      _msg_info(
+        _msg);
+    }
     _local =
       true;
   }
@@ -1895,13 +1991,49 @@ function
 function
   _app_check(
     _app,
-    _local) {
+    _local,
+    _verbose) {
   let
     _undefined_flag,
     _msg;
-  _local =
-    _local_check(
-      _local);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _local_check_args = [
+      _local,
+      _verbose
+    ];
+  try {
+    _local =
+      _local_check.apply(
+        null,
+        _local_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_local_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
   const
     _app_type =
       typeof(
@@ -3298,14 +3430,50 @@ function
 async function
   _target_networks_check(
     _target_networks,
-    _local) {
+    _local,
+    _verbose) {
   let
     _msg,
     _target_networks_get,
     _target_networks_type;
-  _local =
-    _local_check(
-      _local);
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _local_check_args = [
+      _local,
+      _verbose
+    ];
+  try {
+    _local =
+      _local_check.apply(
+        null,
+        _local_check_args);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_local_check'.";
+    _msg_error(
+      _msg,
+      0);
+    echo2(
+      _error);
+    throw _error;
+  }
   _target_networks_get =
     false;
   _target_networks_type =
